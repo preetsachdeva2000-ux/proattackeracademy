@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11130f" />
+  <meta name="description" content="Find your game at Padukone School of Badminton. Expert coaching for beginners, aspiring competitors and adults." />
+  <title>Padukone School of Badminton — Find Your Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#11130f; --paper:#f2f0e9; --lime:#d8f354; --muted:#9b9d94; --line:rgba(255,255,255,.16); --display:'Space Grotesk',sans-serif; --body:'DM Sans',sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--body); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    .wrap { width:min(1240px, calc(100% - 64px)); margin:auto; }
+    .topline { height:38px; display:flex; align-items:center; justify-content:center; background:var(--lime); color:var(--ink); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    header { height:82px; display:flex; align-items:center; border-bottom:1px solid var(--line); position:relative; z-index:5; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { display:flex; align-items:center; gap:12px; font:700 14px var(--display); letter-spacing:.02em; line-height:1.05; }
+    .brand small { display:block; font:600 9px var(--body); letter-spacing:.22em; color:var(--muted); margin-top:5px; }
+    .mark { width:38px; height:38px; border:1px solid var(--lime); display:grid; place-items:center; color:var(--lime); font:700 17px var(--display); transform:rotate(-45deg); }
+    .mark span { transform:rotate(45deg); }
+    .links { display:flex; gap:31px; align-items:center; color:#d4d5cf; font-size:12px; }
+    .links a:hover { color:var(--lime); }
+    .nav-cta,.button { display:inline-flex; justify-content:center; align-items:center; gap:12px; padding:14px 19px; background:var(--lime); color:var(--ink); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:transform .2s,background .2s; }
+    .nav-cta:hover,.button:hover { transform:translateY(-2px); background:#e5ff78; }
+    .nav-cta svg,.button svg { width:14px; }
+    .menu { display:none; background:none; border:0; color:var(--paper); font-size:25px; cursor:pointer; }
+
+    .hero { min-height:650px; display:grid; grid-template-columns:1fr 1.03fr; gap:5vw; align-items:center; padding:74px 0 78px; overflow:hidden; }
+    .eyebrow { display:flex; align-items:center; gap:11px; color:var(--lime); font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .eyebrow:before { content:''; width:29px; height:1px; background:currentColor; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:650px; margin:23px 0 21px; font:600 clamp(56px,7.5vw,102px)/.94 var(--display); letter-spacing:-.075em; }
+    h1 span { color:var(--lime); }
+    .hero-copy { max-width:440px; color:#aaada3; font-size:15px; line-height:1.75; }
+    .hero-actions { display:flex; align-items:center; gap:24px; margin-top:34px; }
+    .text-link { display:inline-flex; align-items:center; gap:9px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .text-link:hover { color:var(--lime); }
+    .text-link svg { width:15px; }
+    .hero-meta { display:flex; gap:33px; margin-top:55px; padding-top:20px; border-top:1px solid var(--line); max-width:445px; }
+    .hero-meta b { display:block; font:600 22px var(--display); }
+    .hero-meta span { display:block; color:var(--muted); font-size:9px; letter-spacing:.12em; text-transform:uppercase; margin-top:5px; }
+    .hero-visual { height:500px; position:relative; isolation:isolate; }
+    .hero-photo { position:absolute; inset:0 0 0 40px; background:linear-gradient(180deg,rgba(9,12,8,.04),rgba(9,12,8,.28)),url('https://cdn.sportsforlife.in/web/Basketball/badminton4.webp') center/cover; filter:saturate(.8); }
+    .hero-visual:before { content:''; position:absolute; z-index:-1; inset:28px -24px -25px 66px; border:1px solid rgba(216,243,84,.65); }
+    .court-lines { position:absolute; inset:30px 30px 30px 70px; border:1px solid rgba(255,255,255,.48); pointer-events:none; }
+    .court-lines:before,.court-lines:after { content:''; position:absolute; background:rgba(255,255,255,.44); }
+    .court-lines:before { width:1px; height:100%; left:50%; top:0; }
+    .court-lines:after { height:1px; width:100%; top:57%; left:0; }
+    .photo-label { position:absolute; right:-15px; bottom:28px; padding:16px 19px; background:var(--lime); color:var(--ink); font-size:10px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .photo-label span { display:block; font:500 10px var(--body); letter-spacing:0; text-transform:none; margin-top:5px; }
+    .roundel { position:absolute; left:0; top:34px; width:84px; height:84px; display:grid; place-items:center; border-radius:50%; background:var(--ink); border:1px solid var(--lime); color:var(--lime); font-size:9px; letter-spacing:.14em; text-align:center; line-height:1.45; transform:rotate(-12deg); }
+
+    .ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; }
+    .ticker-inner { display:flex; justify-content:space-between; gap:28px; padding:18px 0; white-space:nowrap; color:#b3b5ac; font-size:10px; font-weight:600; letter-spacing:.19em; text-transform:uppercase; }
+    .ticker b { color:var(--lime); font-size:14px; }
+    .section { padding:112px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:43px; }
+    h2 { font:600 clamp(38px,5vw,62px)/1.02 var(--display); letter-spacing:-.065em; margin:15px 0 0; }
+    .section-intro { max-width:365px; color:#a4a79e; font-size:13px; line-height:1.75; margin:0; }
+    .program-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+    .program { min-height:300px; position:relative; padding:26px 23px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); display:flex; flex-direction:column; transition:background .2s,color .2s; overflow:hidden; }
+    .program:hover { background:var(--lime); color:var(--ink); }
+    .program:hover .program-desc,.program:hover .program-age { color:rgba(17,19,15,.7); }
+    .program-num { font:500 12px var(--display); color:var(--lime); }
+    .program:hover .program-num { color:var(--ink); }
+    .program h3 { margin:auto 0 10px; font:600 25px var(--display); letter-spacing:-.045em; }
+    .program-desc { max-width:210px; color:#a4a79e; font-size:12px; line-height:1.65; }
+    .program-age { margin-top:15px; color:#d8d9d2; font-size:9px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    .program-arrow { position:absolute; right:22px; top:22px; font-size:18px; }
+
+    .story { background:var(--paper); color:var(--ink); }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:9vw; align-items:center; }
+    .story-visual { height:480px; position:relative; background:url('https://images.livemint.com/img/2024/02/12/original/muktasim-azlan-tkVwhG6yqKo-unsplash_1707752755145.jpg') center/cover; }
+    .story-visual:after { content:'PLAY WITH PURPOSE'; position:absolute; bottom:-17px; right:-18px; padding:18px 20px; background:var(--lime); font-size:10px; font-weight:700; letter-spacing:.15em; }
+    .story .eyebrow { color:#647b12; }
+    .story-copy p { max-width:465px; color:#5c6057; font-size:14px; line-height:1.8; margin:23px 0; }
+    .story-points { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:24px 0 28px; border-top:1px solid rgba(17,19,15,.18); border-bottom:1px solid rgba(17,19,15,.18); margin-bottom:27px; }
+    .story-points b { display:block; font:600 14px var(--display); }
+    .story-points span { display:block; font-size:11px; color:#73766e; margin-top:5px; }
+    .story .button { background:var(--ink); color:var(--paper); }
+
+    .approach { display:grid; grid-template-columns:.8fr 1.2fr; gap:9vw; }
+    .approach .section-intro { margin-top:20px; }
+    .steps { border-top:1px solid var(--line); }
+    .step { display:grid; grid-template-columns:55px 1fr 25px; gap:15px; align-items:start; padding:23px 0; border-bottom:1px solid var(--line); }
+    .step-no { color:var(--lime); font:500 12px var(--display); padding-top:3px; }
+    .step h3 { font:600 17px var(--display); margin:0 0 7px; }
+    .step p { margin:0; max-width:500px; color:#999c92; font-size:12px; line-height:1.7; }
+    .step-icon { color:var(--lime); font-size:18px; }
+    .quote { padding:82px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; }
+    .quote blockquote { max-width:800px; margin:0 auto 22px; font:500 clamp(25px,4vw,45px)/1.2 var(--display); letter-spacing:-.045em; }
+    .quote blockquote span { color:var(--lime); }
+    .quote cite { color:#9b9e94; font-style:normal; font-size:10px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+
+    .contact { padding:100px 0; background:var(--lime); color:var(--ink); }
+    .contact-grid { display:grid; grid-template-columns:1fr .7fr; gap:8vw; align-items:end; }
+    .contact .eyebrow { color:#4a5b0b; }
+    .contact h2 { max-width:650px; font-size:clamp(48px,7vw,83px); }
+    .contact-copy { color:#45500f; font-size:13px; line-height:1.8; }
+    .contact-details { display:flex; flex-direction:column; gap:18px; margin:24px 0 29px; }
+    .contact-details div { font-size:12px; }
+    .contact-details span { display:block; font-size:9px; letter-spacing:.14em; text-transform:uppercase; opacity:.65; margin-bottom:4px; }
+    .contact .button { background:var(--ink); color:var(--paper); }
+    footer { padding:28px 0; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; color:#90938a; font-size:10px; }
+    .footer-links { display:flex; gap:22px; }
+    .footer-links a:hover { color:var(--lime); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media(max-width:900px) { .hero { gap:30px; grid-template-columns:1fr 1fr; } .hero-visual { height:420px; } .program-grid { grid-template-columns:repeat(2,1fr); } .approach { gap:5vw; } }
+    @media(max-width:680px) {
+      .wrap { width:min(100% - 38px, 540px); }
+      .topline { font-size:8px; height:33px; }
+      header { height:68px; }
+      .brand { font-size:12px; }.mark { width:33px;height:33px; }
+      .menu { display:block; }
+      .links { display:none; position:absolute; left:0; right:0; top:67px; padding:22px 20px; background:#191c16; flex-direction:column; align-items:flex-start; gap:22px; border-bottom:1px solid var(--line); }
+      .links.open { display:flex; }
+      .nav-cta { display:none; }
+      .hero { display:flex; flex-direction:column; align-items:stretch; padding:57px 0 52px; gap:42px; }
+      h1 { font-size:clamp(56px,16vw,82px); }
+      .hero-copy { font-size:13px; }
+      .hero-actions { gap:18px; }
+      .hero-meta { gap:22px; margin-top:38px; }
+      .hero-meta b { font-size:19px; }
+      .hero-visual { height:390px; margin-right:12px; }
+      .hero-photo { left:26px; }.hero-visual:before { inset:22px -12px -15px 44px; }.court-lines { inset:24px 20px 24px 52px; }
+      .roundel { width:68px;height:68px;font-size:7px; }.photo-label { right:-10px; }
+      .ticker-inner { justify-content:flex-start; overflow:hidden; gap:20px; font-size:8px; }
+      .section { padding:76px 0; }
+      .section-head { align-items:flex-start; flex-direction:column; gap:17px; margin-bottom:30px; }
+      .section-intro { font-size:12px; }
+      .program { min-height:245px; padding:20px 16px; }.program h3 { font-size:20px; }
+      .story-grid,.approach,.contact-grid { grid-template-columns:1fr; gap:39px; }
+      .story-visual { height:340px; margin-right:14px; }
+      .story-copy p { font-size:13px; }
+      .approach { gap:30px; }
+      .step { grid-template-columns:36px 1fr 20px; gap:12px; }
+      .quote { padding:62px 0; }
+      .contact { padding:72px 0; }
+      .contact-grid { gap:25px; }
+      .contact h2 { font-size:58px; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { transition:none!important; animation:none!important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <div class="topline">Building confidence, one rally at a time&nbsp; · &nbsp;Bengaluru, India</div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Padukone School of Badminton home"><span class="mark"><span>P</span></span><span>PADUKONE<small>SCHOOL OF BADMINTON</small></span></a>
+      <div class="links" id="navLinks"><a href="#programs">Programs</a><a href="#approach">Our approach</a><a href="#story">Our story</a><a href="#contact">Contact</a></div>
+      <a class="nav-cta" href="#contact">Book a trial <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-content">
+        <div class="eyebrow">More than a game</div>
+        <h1>Find your<br><span>game.</span></h1>
+        <p class="hero-copy">Big first swings. Fast footwork. The thrill of a perfect rally. Wherever you’re starting, there’s a place for you on court.</p>
+        <div class="hero-actions"><a class="button" href="#programs">Explore programs <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="text-link" href="#story">Discover PSB <span>↗</span></a></div>
+        <div class="hero-meta"><div><b>All levels</b><span>One court for everyone</span></div><div><b>Expert-led</b><span>Coaching that moves you</span></div></div>
+      </div>
+      <div class="hero-visual" aria-label="Badminton athlete training on court"><div class="hero-photo"></div><div class="court-lines"></div><div class="roundel">FOCUS<br>·<br>FOOTWORK<br>·<br>FUN</div><div class="photo-label">The next point is yours<span>Step on court and see where it takes you.</span></div></div>
+    </section>
+    <div class="ticker"><div class="ticker-inner wrap"><span>Move with purpose</span><b>✳</b><span>Learn the game</span><b>✳</b><span>Play your best</span><b>✳</b><span>Grow together</span><b>✳</b><span>Move with purpose</span></div></div>
+
+    <section class="section wrap" id="programs">
+      <div class="section-head reveal"><div><div class="eyebrow">The right fit for your game</div><h2>Start here.<br>Go anywhere.</h2></div><p class="section-intro">A clear path from your first rally to your next big tournament. Find the coaching program that fits your goals.</p></div>
+      <div class="program-grid reveal">
+        <a class="program" href="#contact"><span class="program-num">01 / START</span><span class="program-arrow">↗</span><h3>Beginner</h3><div class="program-desc">Build the basics, get comfortable on court, and fall in love with the game.</div><div class="program-age">Ages 6+</div></a>
+        <a class="program" href="#contact"><span class="program-num">02 / BUILD</span><span class="program-arrow">↗</span><h3>Intermediate</h3><div class="program-desc">Sharpen your strokes, raise your game, and take your first steps into competition.</div><div class="program-age">Ages 8+</div></a>
+        <a class="program" href="#contact"><span class="program-num">03 / COMPETE</span><span class="program-arrow">↗</span><h3>High performance</h3><div class="program-desc">Focused, tournament-ready training for players with big ambitions.</div><div class="program-age">Ages 9+</div></a>
+        <a class="program" href="#contact"><span class="program-num">04 / PLAY</span><span class="program-arrow">↗</span><h3>Adults</h3><div class="program-desc">Get moving, learn something new, and make more room for play in your week.</div><div class="program-age">All experience levels</div></a>
+      </div>
+    </section>
+
+    <section class="section story" id="story"><div class="wrap story-grid">
+      <div class="story-visual reveal" role="img" aria-label="Players practicing badminton inside a sports hall"></div>
+      <div class="story-copy reveal"><div class="eyebrow">A champion’s belief</div><h2>Badminton<br>for all.</h2><p>Inspired by Prakash Padukone’s belief in the power of sport, PSB brings quality badminton coaching to players at every stage. We’re here to help young athletes grow—and help everyone find the joy of a game well played.</p><div class="story-points"><div><b>Skill for life</b><span>Discipline, resilience, confidence</span></div><div><b>Room to grow</b><span>Support from first rally to finals</span></div><div><b>People first</b><span>Great coaches, stronger community</span></div><div><b>Play for joy</b><span>A game to come back to</span></div></div><a class="button" href="#approach">How we coach <span>↗</span></a></div>
+    </div></section>
+
+    <section class="section wrap" id="approach"><div class="approach">
+      <div class="reveal"><div class="eyebrow">On and off the court</div><h2>Good coaching<br>changes things.</h2><p class="section-intro">A great session is more than drills. It’s the right challenge, a coach who notices, and the confidence to try again.</p></div>
+      <div class="steps reveal"><article class="step"><span class="step-no">01</span><div><h3>Coaches who care</h3><p>Our coaches pair technical guidance with encouragement, helping players build confidence and discipline along the way.</p></div><span class="step-icon">↗</span></article><article class="step"><span class="step-no">02</span><div><h3>A path that fits</h3><p>Age- and experience-based programs meet players where they are and give them room to keep progressing.</p></div><span class="step-icon">↗</span></article><article class="step"><span class="step-no">03</span><div><h3>Practice with purpose</h3><p>From footwork and shot selection to match play, sessions build the habits that carry into competition and everyday life.</p></div><span class="step-icon">↗</span></article><article class="step"><span class="step-no">04</span><div><h3>Celebrate every win</h3><p>A new skill, a close rally, a first medal—every step forward is worth celebrating.</p></div><span class="step-icon">↗</span></article></div>
+    </div></section>
+    <section class="quote"><div class="wrap reveal"><blockquote>“Sport is an integral part of growing up as it builds one up for <span>lifelong success.</span>”</blockquote><cite>Prakash Padukone · Founder</cite></div></section>
+
+    <section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Your next rally starts here</div><h2>Let’s get<br>you on court.</h2></div><div><p class="contact-copy">Tell us what you’re looking for and our team will help you find the right program and centre.</p><div class="contact-details"><div><span>Call us</span><a href="tel:+917795616668">+91 77956 16668</a></div><div><span>Email</span><a href="mailto:connect@psbadminton.com">connect@psbadminton.com</a></div><div><span>Visit us</span>Yelahanka, Bengaluru, Karnataka</div></div><a class="button" href="mailto:connect@psbadminton.com?subject=Badminton%20program%20enquiry">Enquire about a program <span>↗</span></a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-row"><a class="brand" href="#home"><span class="mark"><span>P</span></span><span>PADUKONE<small>SCHOOL OF BADMINTON</small></span></a><span>© 2026 Padukone School of Badminton</span><div class="footer-links"><a href="#programs">Programs</a><a href="#contact">Contact</a><a href="https://padukoneschoolofbadminton.com/" target="_blank" rel="noreferrer">Official site ↗</a></div></div></footer>
+  <script>
+    const menu = document.querySelector('.menu');
+    const links = document.querySelector('.links');
+    menu.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? '×' : '☰';
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
